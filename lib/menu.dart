@@ -1,71 +1,119 @@
 import 'package:material_ui/material_ui.dart';
 
 class MyHomePage extends StatelessWidget {
-  MyHomePage({super.key});
+  const MyHomePage({super.key});
 
-  final String npm = "2406000001";
-  final String nama = "Burhan";
-  final String kelas = "PBP A";
-
-  final List<ItemHomepage> items = [
-    ItemHomepage("Lihat Proyek", Icons.folder),
-    ItemHomepage("Tambah Proyek", Icons.add_circle),
-    ItemHomepage("Logout", Icons.logout),
+  static const items = [
+    ItemHomepage('Lihat Proyek', Icons.folder_outlined, Color(0xFF244BAA)),
+    ItemHomepage('Tambah Proyek', Icons.add_circle_outline, Color(0xFF006653)),
+    ItemHomepage('Logout', Icons.logout, Color(0xFFAC362C)),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF3F6FC),
       appBar: AppBar(
-        title: const Text(
-          'MyPortfolio',
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        backgroundColor: Theme.of(context).colorScheme.primary,
+        backgroundColor: const Color(0xFF142849),
+        foregroundColor: Colors.white,
+        title: const Text('MyPortfolio'),
       ),
       body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  InfoCard(title: 'NPM', content: npm),
-                  InfoCard(title: 'Name', content: nama),
-                  InfoCard(title: 'Class', content: kelas),
-                ],
-              ),
-
-              const SizedBox(height: 16.0),
-
-              const Padding(
-                padding: EdgeInsets.only(top: 16.0),
-                child: Text(
-                  'Selamat datang di MyPortfolio Mobile!',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 18.0,
-                  ),
+        padding: const EdgeInsets.all(16),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 900),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 12),
+                Text(
+                  'Selamat datang, Fatah!',
+                  style: Theme.of(context).textTheme.headlineSmall,
                 ),
-              ),
+                const SizedBox(height: 16),
+                LayoutBuilder(
+                  builder: (context, box) {
+                    final wide = box.maxWidth >= 720;
+                    final width =
+                        wide ? (box.maxWidth - 24) / 3 : box.maxWidth;
+                    return Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      children: [
+                        InfoCard('NPM', '2506623925', width),
+                        InfoCard('Name', 'Muhammad Fatahillah Widodo', width),
+                        InfoCard('Class', 'PBP C', width),
+                      ],
+                    );
+                  },
+                ),
+                const SizedBox(height: 28),
+                Text(
+                  'Menu portofolio',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 12),
+                LayoutBuilder(
+                  builder: (context, box) {
+                    final scale =
+                        MediaQuery.textScalerOf(context).scale(16) / 16;
+                    final wide = box.maxWidth >= 510 * scale;
+                    return GridView.count(
+                      primary: false,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      crossAxisCount: wide ? 3 : 1,
+                      mainAxisExtent: (wide ? 148.0 : 104.0) *
+                          scale.clamp(1.0, 5.0).toDouble(),
+                      crossAxisSpacing: 12,
+                      mainAxisSpacing: 12,
+                      children: [
+                        for (final item in items) ItemCard(item),
+                      ],
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
 
-              GridView.count(
-                primary: false,
-                padding: const EdgeInsets.all(20),
-                crossAxisSpacing: 10,
-                mainAxisSpacing: 10,
-                crossAxisCount: 3,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                children: items.map((ItemHomepage item) {
-                  return ItemCard(item);
-                }).toList(),
+class InfoCard extends StatelessWidget {
+  const InfoCard(this.title, this.content, this.width, {super.key});
+
+  final String title;
+  final String content;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: width,
+      child: Card(
+        margin: EdgeInsets.zero,
+        color: Colors.white,
+        elevation: 1,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: const TextStyle(color: Color(0xFF496080)),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                content,
+                style: const TextStyle(
+                  color: Color(0xFF142849),
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ],
           ),
@@ -75,91 +123,51 @@ class MyHomePage extends StatelessWidget {
   }
 }
 
-class InfoCard extends StatelessWidget {
-  final String title;
-  final String content;
-
-  const InfoCard({
-    super.key,
-    required this.title,
-    required this.content,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      elevation: 2.0,
-      child: Container(
-        width: MediaQuery.of(context).size.width / 3.5,
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            Text(
-              title,
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 8.0),
-            Text(content),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 class ItemHomepage {
+  const ItemHomepage(this.name, this.icon, this.color);
+
   final String name;
   final IconData icon;
-
-  ItemHomepage(this.name, this.icon);
+  final Color color;
 }
 
 class ItemCard extends StatelessWidget {
-  final ItemHomepage item;
-
   const ItemCard(this.item, {super.key});
+
+  final ItemHomepage item;
 
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Theme.of(context).colorScheme.secondary,
-      borderRadius: BorderRadius.circular(12),
+      color: item.color,
+      borderRadius: BorderRadius.circular(16),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
-        borderRadius: BorderRadius.circular(12),
         onTap: () {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
             ..showSnackBar(
               SnackBar(
-                content: Text(
-                  "Kamu telah menekan tombol ${item.name}!",
-                ),
+                content: Text('Kamu telah menekan tombol ${item.name}!'),
               ),
             );
         },
-        child: Container(
+        child: Padding(
           padding: const EdgeInsets.all(8),
-          child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  item.icon,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(item.icon, size: 32, color: Colors.white),
+              const SizedBox(height: 8),
+              Text(
+                item.name,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
                   color: Colors.white,
-                  size: 30.0,
+                  fontWeight: FontWeight.bold,
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  item.name,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Colors.white,
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
