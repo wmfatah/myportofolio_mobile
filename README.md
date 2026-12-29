@@ -1,17 +1,65 @@
-# myportofolio_mobile
+# MyPortfolio Mobile
 
-A new Flutter project.
+Aplikasi portofolio Muhammad Fatahillah Widodo untuk kelas PBP C. Tutorial 08 menghasilkan menu Flutter dengan profil contoh. Tugas 7 mengganti identitas, membedakan warna aksi, dan menyesuaikan tata letak dengan lebar layar.
 
-## Getting Started
+## Menjalankan aplikasi
 
-This project is a starting point for a Flutter application.
+Gunakan Flutter stable yang kompatibel dengan pubspec.yaml, Dart, Git, dan Chrome. Dari folder yang memuat pubspec.yaml, jalankan perintah berikut.
 
-A few resources to get you started if this is your first Flutter project:
+```sh
+flutter pub get
+flutter analyze
+flutter test
+flutter run -d chrome
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Periksa profil pada jendela lebar dan sempit. Tekan Lihat Proyek (biru), Tambah Proyek (hijau), lalu Logout (merah). Setiap tombol menampilkan pesan “Kamu telah menekan tombol [Nama Tombol]!”. Tahap ini hanya mendemonstrasikan interaksi. Belum ada perubahan data atau sesi pengguna.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Struktur
+
+- `lib/main.dart` menjalankan aplikasi dan mengatur tema Material 3.
+- `lib/menu.dart` menyimpan halaman profil, model aksi, dan kartu.
+- `test/widget_test.dart` memeriksa identitas, variasi warna, dan tiga pesan tombol.
+
+### Tugas 7
+
+1. **Bagaimana hubungan induk dan anak dalam widget tree?**
+
+   Widget tree adalah susunan bertingkat yang mendeskripsikan tampilan. Induk menempatkan satu anak melalui `child` atau beberapa anak melalui `children`. Misalnya, halaman memiliki Column yang menampung judul, bagian profil, dan menu. LayoutBuilder memberikan batas ukuran dari induk sehingga menu bisa memilih satu atau tiga kolom. Saat layout, batas ukuran mengalir ke bawah, ukuran hasil pengukuran kembali ke atas, lalu induk menentukan posisi anak.
+
+2. **Widget apa saja yang digunakan dan apa fungsinya?**
+
+   - MyApp dan MaterialApp menjadi titik awal antarmuka dan penyedia tema. MyHomePage menyusun halaman. MyApp, MyHomePage, InfoCard, dan ItemCard mengikuti pola StatelessWidget.
+   - Scaffold menyediakan struktur layar dan AppBar menampilkan judul. SingleChildScrollView memungkinkan halaman digulir.
+   - Center memusatkan konten, ConstrainedBox membatasi lebarnya, Padding memberi ruang di dalam batas widget, dan SizedBox mengatur ukuran atau jarak.
+   - Column menyusun anak secara vertikal. LayoutBuilder membaca ruang yang tersedia. Wrap memindahkan kartu profil ke baris baru jika perlu. GridView.count mengatur jumlah kolom menu.
+   - InfoCard menggunakan Card untuk membingkai identitas. Text menampilkan tulisan. ItemCard menggunakan Material untuk bidang berwarna, InkWell untuk sentuhan dan efek riak, serta Icon untuk simbol aksi.
+   - SnackBar menampilkan pesan sementara melalui ScaffoldMessenger yang disediakan MaterialApp. MediaQuery menyediakan informasi skala teks. Theme menyediakan skema dan gaya tulisan. ItemHomepage adalah model data yang menyimpan nama, ikon, dan warna.
+
+3. **Apa fungsi MaterialApp?**
+
+   MaterialApp menyiapkan tema, navigasi, pengaturan bahasa dan fasilitas pesan untuk aplikasi Material. Di proyek ini MyApp mengembalikan MaterialApp dengan MyHomePage sebagai home. Menempatkannya di dekat akar membuat halaman di bawahnya dapat memakai tema yang sama tanpa meneruskan konfigurasi melalui setiap konstruktor.
+
+4. **Kapan menggunakan StatelessWidget dan StatefulWidget?**
+
+   StatelessWidget membangun tampilan dari konfigurasi dan konteks tanpa menyimpan keadaan lokal yang berubah. Widget ini tetap dapat dibangun ulang jika induk atau tema berubah. InfoCard cocok memakai pola ini. ItemCard juga cukup stateless karena ScaffoldMessenger mengatur pesan. StatefulWidget memiliki objek State terpisah yang dapat menyimpan perubahan antarpembangunan ulang. Contohnya adalah form yang menyimpan kategori pilihan pengguna dan memanggil setState ketika pilihan berubah.
+
+5. **Apa fungsi BuildContext dalam build?**
+
+   BuildContext menunjukkan posisi sebuah widget dalam pohon elemen. Flutter menyerahkannya ke build agar widget dapat mencari layanan dari leluhurnya. Theme.of(context) mengambil tema terdekat. Di dalam onTap, ScaffoldMessenger.of(context) mencari pengelola SnackBar di atas ItemCard. Jika konteks berada di atas penyedia yang dicari, pencarian itu tidak akan menemukan penyedia di bawahnya.
+
+6. **Kapan menggunakan hot reload, hot restart dan full restart?**
+
+   Hot reload memasukkan perubahan kode Dart dan membangun ulang tampilan sambil mempertahankan state. Ini cocok untuk mengubah jarak antarkartu. main dan initState yang sudah berjalan tidak otomatis dipanggil lagi. Hot restart menjalankan ulang aplikasi Dart dan membuang state sehingga cocok untuk menguji perubahan inisialisasi. Full restart menghentikan lalu menjalankan kembali aplikasi, termasuk proses build platform bila diperlukan, misalnya setelah perubahan kode Kotlin atau Swift pada plugin.
+
+### Penggunaan AI
+
+ChatGPT membantu menelaah instruksi, menyusun kode Flutter, menulis tes widget, membuat draf jawaban reflektif, dan menyiapkan otomatisasi Git. Diskusi dimulai dengan mengikuti tutorial per langkah, kemudian beralih ke implementasi Tugas 7 dari proyek yang sama.
+
+Ringkasan log diskusi dan keputusan:
+
+- Pertanyaan tentang hasil flutter analyze mengungkap dua pesan deprecation. Import lama dari contoh tutorial disesuaikan menjadi material_ui.
+- Permintaan melanjutkan Tugas 7 menghasilkan kartu identitas dan warna yang disimpan pada setiap ItemHomepage. Ini memisahkan data dari cara kartu digambar.
+- Permintaan menyiapkan commit menghasilkan skrip untuk menjalankan analisis dan tes sebelum publikasi.
+
+Kelas PBP C dikonfirmasi langsung oleh pemilik akun. AI menulis perubahan, tes, dan dokumentasi serta membuat commit melalui integrasi GitHub; kode perlu ditinjau oleh pemilik akun. Tes widget dirancang untuk memeriksa teks, warna, SnackBar, dan layout layar sempit, tetapi tidak menggantikan pemeriksaan visual di perangkat nyata. SDK Flutter tidak tersedia di lingkungan pengerjaan AI sehingga analisis dan pengujian belum diklaim berhasil.
