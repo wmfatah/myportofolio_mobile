@@ -12,7 +12,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ProjectFormPage), findsOneWidget);
     final save = find.text('Save');
+    await tester.pumpAndSettle();
     await tester.ensureVisible(save);
+    await tester.pumpAndSettle();
     await tester.tap(save);
     await tester.pumpAndSettle();
     expect(find.text('Kolom ini wajib diisi.'), findsWidgets);
@@ -22,7 +24,9 @@ void main() {
     await tester.enterText(fields.at(1), 'A Flutter project');
     await tester.enterText(fields.at(2), 'Flutter');
     await tester.enterText(fields.at(3), 'https://example.com');
+    await tester.pumpAndSettle();
     await tester.ensureVisible(save);
+    await tester.pumpAndSettle();
     await tester.tap(save);
     await tester.pumpAndSettle();
     expect(find.text('Nama Proyek: Portfolio'), findsOneWidget);
@@ -55,7 +59,9 @@ void main() {
     expect(find.byType(ExperienceFormPage), findsOneWidget);
     final fields = find.byType(TextFormField);
     await tester.enterText(fields.at(0), '   ');
+    await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Simpan'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Simpan'));
     await tester.pumpAndSettle();
     expect(find.text('Kolom ini wajib diisi.'), findsWidgets);
@@ -63,12 +69,16 @@ void main() {
     await tester.enterText(fields.at(0), 'Volunteer');
     await tester.enterText(fields.at(1), 'Community project');
     await tester.enterText(fields.at(2), 'not a URL');
+    await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Simpan'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Simpan'));
     await tester.pumpAndSettle();
     expect(find.text('Masukkan URL HTTP atau HTTPS yang valid.'), findsOneWidget);
     await tester.enterText(fields.at(2), '');
+    await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Simpan'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Simpan'));
     await tester.pumpAndSettle();
     expect(find.text('Judul: Volunteer'), findsOneWidget);
