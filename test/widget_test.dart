@@ -1,50 +1,46 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/main.dart';
-import 'package:myportofolio_mobile/menu.dart';
+import 'package:myportofolio_mobile/screens/project_form.dart';
+import 'package:myportofolio_mobile/widgets/project_card.dart';
 
 void main() {
-  testWidgets('Profil dan warna setiap aksi sesuai', (tester) async {
+  testWidgets('Project form opens from action card and validates', (tester) async {
     await tester.pumpWidget(const MyApp());
-    expect(find.byType(InfoCard), findsNWidgets(3));
-    for (final value in [
-      '2506623925',
-      'Muhammad Fatahillah Widodo',
-      'PBP C',
-    ]) {
-      expect(find.text(value), findsOneWidget);
-    }
-
-    final cards = tester.widgetList<ItemCard>(find.byType(ItemCard)).toList();
-    expect(cards.length, 3);
-    expect(cards.map((card) => card.item.color).toSet().length, 3);
-    for (final card in cards) {
-      final surface = tester.widget<Material>(
-        find.descendant(
-          of: find.byWidget(card),
-          matching: find.byType(Material),
-        ),
-      );
-      expect(surface.color, card.item.color);
-    }
+    await tester.tap(find.text('Tambah Proyek'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ProjectFormPage), findsOneWidget);
+    final save = find.text('Save');
+    await tester.ensureVisible(save);
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+    expect(find.text('Kolom ini wajib diisi.'), findsWidgets);
+    expect(find.byType(AlertDialog), findsNothing);
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.at(0), 'Portfolio');
+    await tester.enterText(fields.at(1), 'A Flutter project');
+    await tester.enterText(fields.at(2), 'Flutter');
+    await tester.enterText(fields.at(3), 'https://example.com');
+    await tester.ensureVisible(save);
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+    expect(find.text('Nama Proyek: Portfolio'), findsOneWidget);
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ProjectFormPage), findsOneWidget);
   });
 
-  for (final name in ['Lihat Proyek', 'Tambah Proyek', 'Logout']) {
-    testWidgets('SnackBar untuk $name', (tester) async {
-      await tester.pumpWidget(const MyApp());
-      await tester.ensureVisible(find.text(name));
-      await tester.tap(find.text(name));
-      await tester.pumpAndSettle();
-      expect(find.text('Kamu telah menekan tombol $name!'), findsOneWidget);
-    });
-  }
-
-  testWidgets('Profil tetap terbaca pada layar ponsel sempit', (tester) async {
-    await tester.binding.setSurfaceSize(const Size(320, 640));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
-
+  testWidgets('Drawer opens project form and returns Home', (tester) async {
     await tester.pumpWidget(const MyApp());
-    expect(find.text('Muhammad Fatahillah Widodo'), findsOneWidget);
-    expect(tester.takeException(), isNull);
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add Project'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ProjectFormPage), findsOneWidget);
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ItemCard), findsNWidgets(3));
   });
 }

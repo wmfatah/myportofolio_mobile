@@ -63,3 +63,9 @@ Ringkasan log diskusi dan keputusan:
 - Permintaan menyiapkan commit menghasilkan skrip untuk menjalankan analisis dan tes sebelum publikasi.
 
 Kelas PBP C dikonfirmasi langsung oleh pemilik akun. AI menulis perubahan, tes, dan dokumentasi serta membuat commit melalui integrasi GitHub; kode perlu ditinjau oleh pemilik akun. Tes widget dirancang untuk memeriksa teks, warna, SnackBar, dan layout layar sempit, tetapi tidak menggantikan pemeriksaan visual di perangkat nyata. SDK Flutter tidak tersedia secara lokal dalam lingkungan pengerjaan AI, sehingga verifikasi dijalankan melalui GitHub Actions. Hasil [Flutter checks](https://github.com/wmfatah/myportofolio_mobile/actions/runs/52433053966): `flutter analyze` menghasilkan `No issues found!` dan seluruh 5 tes widget lulus. Aplikasi belum diuji secara visual pada perangkat nyata.
+
+### Tutorial 09
+
+- Memindahkan halaman ke `lib/screens/` dan komponen kartu/drawer ke `lib/widgets/`.
+- Menu Home dan Add Project tersedia dalam drawer. Kartu Tambah Proyek membuka formulir dengan Navigator.push.
+- Form proyek menggunakan GlobalKey<FormState>, validasi judul/deskripsi/teknologi/URL, pilihan kategori, dan dialog ringkasan. Tahap tutorial ini belum menyimpan data ke server.
