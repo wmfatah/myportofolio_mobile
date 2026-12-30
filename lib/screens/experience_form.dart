@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../widgets/form_fields.dart';
 import '../widgets/left_drawer.dart';
 
@@ -108,10 +109,12 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
               OutlinedButton.icon(
                 onPressed: _pickDate,
                 icon: const Icon(Icons.calendar_month),
-                label: Text(_endedAt == null
-                    ? 'Pilih tanggal selesai (opsional)'
-                    : MaterialLocalizations.of(context)
-                        .formatMediumDate(_endedAt!)),
+                label: Text(
+                  _endedAt == null
+                      ? 'Pilih tanggal selesai (opsional)'
+                      : MaterialLocalizations.of(context)
+                            .formatMediumDate(_endedAt!),
+                ),
               ),
               if (_endedAt != null)
                 TextButton(

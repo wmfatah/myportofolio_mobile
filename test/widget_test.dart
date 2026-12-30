@@ -37,7 +37,9 @@ void main() {
   });
 
   testWidgets('Opening project form requires login', (tester) async {
-    final api = ApiClient(client: MockClient((_) async => http.Response('', 500)));
+    final api = ApiClient(
+      client: MockClient((_) async => http.Response('', 500)),
+    );
     addTearDown(api.close);
     await tester.pumpWidget(MyApp(apiClient: api));
     await tester.tap(find.text('Tambah Proyek'));

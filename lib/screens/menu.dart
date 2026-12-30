@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../services/auth_state.dart';
 import '../widgets/auth_guard.dart';
 import 'project_list_screen.dart';
@@ -54,8 +55,7 @@ class MyHomePage extends StatelessWidget {
                 LayoutBuilder(
                   builder: (context, box) {
                     final wide = box.maxWidth >= 720;
-                    final width =
-                        wide ? (box.maxWidth - 24) / 3 : box.maxWidth;
+                    final width = wide ? (box.maxWidth - 24) / 3 : box.maxWidth;
                     return Wrap(
                       spacing: 12,
                       runSpacing: 12,
@@ -83,7 +83,8 @@ class MyHomePage extends StatelessWidget {
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       crossAxisCount: wide ? 3 : 1,
-                      mainAxisExtent: (wide ? 148.0 : 104.0) *
+                      mainAxisExtent:
+                          (wide ? 148.0 : 104.0) *
                           scale.clamp(1.0, 5.0).toDouble(),
                       crossAxisSpacing: 12,
                       mainAxisSpacing: 12,
@@ -102,13 +103,15 @@ class MyHomePage extends StatelessWidget {
                                   );
                                 case 'Tambah Proyek':
                                   final saved = await openProtected(
-                                    context, const ProjectFormPage(),
+                                    context,
+                                    const ProjectFormPage(),
                                   );
                                   if (saved == true && context.mounted) {
                                     await Navigator.push<void>(
                                       context,
                                       MaterialPageRoute(
-                                        builder: (_) => const ProjectListScreen(),
+                                        builder: (_) =>
+                                            const ProjectListScreen(),
                                       ),
                                     );
                                   }
@@ -116,7 +119,8 @@ class MyHomePage extends StatelessWidget {
                                   await Navigator.push<void>(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (_) => const ExperienceFormPage(),
+                                      builder: (_) =>
+                                          const ExperienceFormPage(),
                                     ),
                                   );
                                 case 'Login':
@@ -138,4 +142,3 @@ class MyHomePage extends StatelessWidget {
     );
   }
 }
-

@@ -50,7 +50,11 @@ void main() {
     await auth.login('owner', 'password');
     expect(auth.isLoggedIn, isTrue);
     final created = await api.createProject(
-      const Project(title: 'Title', description: 'Description', technology: 'Flutter'),
+      const Project(
+        title: 'Title',
+        description: 'Description',
+        technology: 'Flutter',
+      ),
       token: auth.token!,
     );
     expect(created.id, 3);
@@ -59,7 +63,9 @@ void main() {
   });
 
   test('Non-2xx throws typed API error', () async {
-    final api = ApiClient(client: MockClient((_) async => http.Response('', 401)));
+    final api = ApiClient(
+      client: MockClient((_) async => http.Response('', 401)),
+    );
     addTearDown(api.close);
     await expectLater(
       api.getProjects(),

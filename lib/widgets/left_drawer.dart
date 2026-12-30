@@ -22,23 +22,25 @@ class LeftDrawer extends StatelessWidget {
         children: [
           const DrawerHeader(
             decoration: BoxDecoration(color: Color(0xFF142849)),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'MyPortfolio',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 27,
-                    fontWeight: FontWeight.bold,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'MyPortfolio',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 27,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
-                SizedBox(height: 12),
-                Text(
-                  'Projects & experiences',
-                  style: TextStyle(color: Colors.white),
-                ),
-              ],
+                  SizedBox(height: 12),
+                  Text(
+                    'Projects & experiences',
+                    style: TextStyle(color: Colors.white),
+                  ),
+                ],
+              ),
             ),
           ),
           ListTile(
@@ -68,7 +70,8 @@ class LeftDrawer extends StatelessWidget {
             onTap: () async {
               navigator.pop();
               final saved = await openProtected(
-                rootContext, const ProjectFormPage(),
+                rootContext,
+                const ProjectFormPage(),
               );
               if (saved == true && navigator.mounted) {
                 navigator.push<void>(

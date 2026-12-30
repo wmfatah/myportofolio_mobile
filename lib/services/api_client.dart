@@ -18,8 +18,8 @@ class ApiException implements Exception {
 
 class ApiClient {
   ApiClient({http.Client? client, String baseUrl = apiBaseUrl})
-      : _client = client ?? http.Client(),
-        baseUrl = baseUrl.replaceFirst(RegExp(r'/+$'), '');
+    : _client = client ?? http.Client(),
+      baseUrl = baseUrl.replaceFirst(RegExp(r'/+$'), '');
 
   final http.Client _client;
   final String baseUrl;
@@ -38,14 +38,15 @@ class ApiClient {
       if (token != null) 'Authorization': 'Token $token',
     };
     try {
-      final response = await (post
-              ? _client.post(
-                  _uri(path),
-                  headers: headers,
-                  body: jsonEncode(data ?? <String, dynamic>{}),
-                )
-              : _client.get(_uri(path), headers: headers))
-          .timeout(const Duration(seconds: 20));
+      final response =
+          await (post
+                  ? _client.post(
+                      _uri(path),
+                      headers: headers,
+                      body: jsonEncode(data ?? <String, dynamic>{}),
+                    )
+                  : _client.get(_uri(path), headers: headers))
+              .timeout(const Duration(seconds: 20));
       if (response.statusCode < 200 || response.statusCode >= 300) {
         final message = switch (response.statusCode) {
           400 => 'Permintaan tidak valid. Periksa isian atau kredensial.',
