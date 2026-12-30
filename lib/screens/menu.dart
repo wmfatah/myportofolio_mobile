@@ -3,6 +3,7 @@ import '../widgets/info_card.dart';
 import '../widgets/left_drawer.dart';
 import '../widgets/project_card.dart';
 import 'project_form.dart';
+import 'experience_form.dart';
 
 class MyHomePage extends StatelessWidget {
   const MyHomePage({super.key});
@@ -10,6 +11,7 @@ class MyHomePage extends StatelessWidget {
   static const items = [
     ItemHomepage('Lihat Proyek', Icons.folder_outlined, Color(0xFF244BAA)),
     ItemHomepage('Tambah Proyek', Icons.add_circle_outline, Color(0xFF006653)),
+    ItemHomepage('Tambah Pengalaman', Icons.work_outline, Color(0xFF7952A4)),
     ItemHomepage('Logout', Icons.logout, Color(0xFFAC362C)),
   ];
 
@@ -84,7 +86,14 @@ class MyHomePage extends StatelessWidget {
                                       builder: (_) => const ProjectFormPage(),
                                     ),
                                   )
-                                : null,
+                                : item.name == 'Tambah Pengalaman'
+                                    ? () => Navigator.push<void>(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) => const ExperienceFormPage(),
+                                        ),
+                                      )
+                                    : null,
                           ),
                       ],
                     );

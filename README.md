@@ -69,3 +69,14 @@ Kelas PBP C dikonfirmasi langsung oleh pemilik akun. AI menulis perubahan, tes, 
 - Memindahkan halaman ke `lib/screens/` dan komponen kartu/drawer ke `lib/widgets/`.
 - Menu Home dan Add Project tersedia dalam drawer. Kartu Tambah Proyek membuka formulir dengan Navigator.push.
 - Form proyek menggunakan GlobalKey<FormState>, validasi judul/deskripsi/teknologi/URL, pilihan kategori, dan dialog ringkasan. Tahap tutorial ini belum menyimpan data ke server.
+
+### Tugas 8
+
+1. **Navigasi.** Navigator.push menambah route di atas stack, sehingga tombol Back dapat kembali ke halaman sebelumnya. pushReplacement mengganti route teratas; pop menghapusnya. Kartu Tambah Pengalaman memakai push. Drawer Home menutup drawer lalu menggunakan pushAndRemoveUntil untuk kembali ke satu halaman Home tanpa menumpuk duplikat.
+2. **Struktur dan tema.** Scaffold menyediakan struktur AppBar, drawer, dan body. LeftDrawer digunakan ulang pada Home, form Project dan form Experience. AppBarTheme memberi seluruh halaman latar biru tua dan teks putih secara konsisten.
+3. **Layout.** Form memakai SingleChildScrollView dan Column dengan Padding serta SizedBox agar kolom muncul secara teratur dan tombol dapat digulir saat keyboard memenuhi layar. Dialog ringkasan juga dapat digulir.
+4. **Validasi.** GlobalKey<FormState> menyimpan akses ke state Form. validate menjalankan validator tiap field, menampilkan kesalahan, dan hanya membuka showDialog jika semuanya valid. Judul berisi spasi ditolak setelah trim; URL tanpa host atau skema HTTP(S) juga ditolak. Keyboard URL hanya membantu mengetik, bukan memvalidasi format. Date picker menyediakan tanggal selesai opsional sesuai model Experience (tanggal mulai ditentukan server).
+
+#### AI Disclosure — Tutorial 09 dan Tugas 8
+
+ChatGPT digunakan berdasarkan PDF Tutorial 09 dan Tugas 8 yang diberikan untuk memisahkan screen/widget, menulis navigasi, validasi formulir Project/Experience, dialog, tes widget dan draf refleksi. Prompt pengguna meminta menyelesaikan sisa tutorial/tugas dan memberi link commit. Field Experience dipetakan ke model Django yang sudah ada. AI dapat salah mengasumsikan skema atau perilaku pada layar sempit; karena itu kode diperiksa terhadap model Django dan workflow Flutter, serta masih perlu ditinjau pemilik proyek. Pada tahap ini pengisian form tidak mengubah database.

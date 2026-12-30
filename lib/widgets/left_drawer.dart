@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../screens/menu.dart';
 import '../screens/project_form.dart';
+import '../screens/experience_form.dart';
 
 class LeftDrawer extends StatelessWidget {
   const LeftDrawer({super.key});
@@ -44,6 +45,17 @@ class LeftDrawer extends StatelessWidget {
               Navigator.push<void>(
                 context,
                 MaterialPageRoute(builder: (_) => const ProjectFormPage()),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.work_outline),
+            title: const Text('Add Experience'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push<void>(
+                context,
+                MaterialPageRoute(builder: (_) => const ExperienceFormPage()),
               );
             },
           ),
