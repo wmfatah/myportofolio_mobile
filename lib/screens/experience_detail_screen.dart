@@ -13,20 +13,23 @@ class ExperienceDetailScreen extends StatelessWidget {
     final end = experience.endedAt;
     return Scaffold(
       appBar: AppBar(title: Text(experience.title)),
-      body: DetailFields(fields: {
-        'ID': experience.id ?? '-',
-        'Judul': experience.title,
-        'Deskripsi': experience.description,
-        'Kategori': experience.category,
-        'Nama Kategori': experience.categoryDisplay,
-        'URL Thumbnail': experience.thumbnail ?? '',
-        'Tanggal Selesai': end == null
-            ? '-'
-            : MaterialLocalizations.of(context).formatMediumDate(end.toLocal()),
-        'Sedang Berlangsung': experience.isOngoing ? 'Ya' : 'Tidak',
-        'Jumlah Star': experience.starCount.toString(),
-        'Starred': experience.isStarred ? 'Ya' : 'Tidak',
-      }),
+      body: DetailFields(
+        fields: {
+          'ID': experience.id ?? '-',
+          'Judul': experience.title,
+          'Deskripsi': experience.description,
+          'Kategori': experience.category,
+          'Nama Kategori': experience.categoryDisplay,
+          'URL Thumbnail': experience.thumbnail ?? '',
+          'Tanggal Selesai': end == null
+              ? '-'
+              : MaterialLocalizations.of(context)
+                    .formatMediumDate(end.toLocal()),
+          'Sedang Berlangsung': experience.isOngoing ? 'Ya' : 'Tidak',
+          'Jumlah Star': experience.starCount.toString(),
+          'Starred': experience.isStarred ? 'Ya' : 'Tidak',
+        },
+      ),
     );
   }
 }

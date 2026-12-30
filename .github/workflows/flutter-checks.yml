@@ -26,9 +26,9 @@ jobs:
           channel: stable
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
-      - name: Format check report
-        run: |
-          dart format lib test
-          git diff -- lib test
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+      - name: Dependency lock report
+        run: git diff -- pubspec.lock
       - run: flutter analyze
       - run: flutter test

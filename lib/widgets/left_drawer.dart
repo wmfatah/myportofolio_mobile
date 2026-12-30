@@ -97,11 +97,14 @@ class LeftDrawer extends StatelessWidget {
             onTap: () async {
               navigator.pop();
               final saved = await openProtected(
-                rootContext, const ExperienceFormPage(),
+                rootContext,
+                const ExperienceFormPage(),
               );
               if (saved == true && navigator.mounted) {
                 navigator.push<void>(
-                  MaterialPageRoute(builder: (_) => const ExperienceListScreen()),
+                  MaterialPageRoute(
+                    builder: (_) => const ExperienceListScreen(),
+                  ),
                 );
               }
             },

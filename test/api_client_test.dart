@@ -73,26 +73,29 @@ void main() {
       throwsA(isA<ApiException>().having((e) => e.statusCode, 'status', 401)),
     );
   });
-  test('Experience JSON excludes read-only fields and keeps nullable dates', () {
-    final experience = Experience.fromJson({
-      'id': 'b0c304cc-417b-4ee6-8e12-a3040f32538d',
-      'title': 'Volunteer',
-      'description': 'Community project',
-      'category': 'volunteer',
-      'thumbnail': null,
-      'ended_at': null,
-      'is_ongoing': true,
-      'star_count': 2,
-    });
-    expect(experience.isOngoing, isTrue);
-    expect(experience.toJson(), {
-      'title': 'Volunteer',
-      'description': 'Community project',
-      'category': 'volunteer',
-      'thumbnail': null,
-      'ended_at': null,
-    });
-  });
+  test(
+    'Experience JSON excludes read-only fields and keeps nullable dates',
+    () {
+      final experience = Experience.fromJson({
+        'id': 'b0c304cc-417b-4ee6-8e12-a3040f32538d',
+        'title': 'Volunteer',
+        'description': 'Community project',
+        'category': 'volunteer',
+        'thumbnail': null,
+        'ended_at': null,
+        'is_ongoing': true,
+        'star_count': 2,
+      });
+      expect(experience.isOngoing, isTrue);
+      expect(experience.toJson(), {
+        'title': 'Volunteer',
+        'description': 'Community project',
+        'category': 'volunteer',
+        'thumbnail': null,
+        'ended_at': null,
+      });
+    },
+  );
 
   test('Experience public GET and authenticated POST', () async {
     final api = ApiClient(
@@ -115,7 +118,11 @@ void main() {
     addTearDown(api.close);
     expect(await api.getExperiences(), isEmpty);
     final created = await api.createExperience(
-      const Experience(title: 'Research', description: 'Lab', category: 'research'),
+      const Experience(
+        title: 'Research',
+        description: 'Lab',
+        category: 'research',
+      ),
       token: 'valid',
     );
     expect(created.id, 'uuid');
@@ -123,7 +130,9 @@ void main() {
   });
 
   test('Failed remote logout still clears the local token', () async {
-    final api = ApiClient(client: MockClient((_) async => http.Response('', 401)));
+    final api = ApiClient(
+      client: MockClient((_) async => http.Response('', 401)),
+    );
     addTearDown(api.close);
     final auth = AuthState(api, initialToken: 'expired');
     addTearDown(auth.dispose);

@@ -52,16 +52,19 @@ void main() {
       client: MockClient((request) async {
         expect(request.url.path, '/api/v1/experiences/');
         expect(request.headers['authorization'], isNull);
-        return http.Response(jsonEncode([
-          {
-            'id': 'uuid',
-            'title': 'Research Assistant',
-            'description': 'Research experience',
-            'category': 'research',
-            'category_display': 'Research',
-            'is_ongoing': true,
-          },
-        ]), 200);
+        return http.Response(
+          jsonEncode([
+            {
+              'id': 'uuid',
+              'title': 'Research Assistant',
+              'description': 'Research experience',
+              'category': 'research',
+              'category_display': 'Research',
+              'is_ongoing': true,
+            },
+          ]),
+          200,
+        );
       }),
     );
     addTearDown(api.close);

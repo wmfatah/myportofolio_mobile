@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../models/experience.dart';
 import '../services/api_client.dart';
 import '../services/auth_state.dart';
@@ -81,7 +82,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
         'Tanggal Selesai': created.endedAt == null
             ? 'Sedang berlangsung'
             : MaterialLocalizations.of(context)
-                .formatMediumDate(created.endedAt!.toLocal()),
+                  .formatMediumDate(created.endedAt!.toLocal()),
       });
       if (mounted) Navigator.pop(context, true);
     } on ApiException catch (error) {
@@ -139,10 +140,12 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
               OutlinedButton.icon(
                 onPressed: _pickDate,
                 icon: const Icon(Icons.calendar_month),
-                label: Text(_endedAt == null
-                    ? 'Pilih tanggal selesai (opsional)'
-                    : MaterialLocalizations.of(context)
-                        .formatMediumDate(_endedAt!)),
+                label: Text(
+                  _endedAt == null
+                      ? 'Pilih tanggal selesai (opsional)'
+                      : MaterialLocalizations.of(context)
+                            .formatMediumDate(_endedAt!),
+                ),
               ),
               if (_endedAt != null)
                 TextButton(
