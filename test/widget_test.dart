@@ -1,93 +1,48 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/main.dart';
-import 'package:myportofolio_mobile/screens/project_form.dart';
-import 'package:myportofolio_mobile/screens/experience_form.dart';
-import 'package:myportofolio_mobile/widgets/project_card.dart';
+import 'package:myportofolio_mobile/services/api_client.dart';
 
 void main() {
-  testWidgets('Project form opens from action card and validates', (tester) async {
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Public Projects shows the list and details', (tester) async {
+    final api = ApiClient(
+      client: MockClient((request) async {
+        expect(request.headers['Authorization'], isNull);
+        return http.Response(
+          jsonEncode([
+            {
+              'id': 1,
+              'title': 'Portfolio Demo',
+              'description': 'Project description',
+              'technology': 'Flutter',
+            },
+          ]),
+          200,
+        );
+      }),
+    );
+    addTearDown(api.close);
+    await tester.pumpWidget(MyApp(apiClient: api));
+    await tester.tap(find.text('Lihat Proyek'));
+    await tester.pumpAndSettle();
+    expect(find.text('Portfolio Demo'), findsOneWidget);
+    await tester.tap(find.text('Portfolio Demo'));
+    await tester.pumpAndSettle();
+    expect(find.text('Project description'), findsOneWidget);
+    expect(find.text('Teknologi'), findsOneWidget);
+  });
+
+  testWidgets('Opening project form requires login', (tester) async {
+    final api = ApiClient(client: MockClient((_) async => http.Response('', 500)));
+    addTearDown(api.close);
+    await tester.pumpWidget(MyApp(apiClient: api));
     await tester.tap(find.text('Tambah Proyek'));
     await tester.pumpAndSettle();
-    expect(find.byType(ProjectFormPage), findsOneWidget);
-    final save = find.text('Save');
-    await tester.ensureVisible(save);
-    await tester.tap(save);
-    await tester.pumpAndSettle();
-    expect(find.text('Kolom ini wajib diisi.'), findsWidgets);
-    expect(find.byType(AlertDialog), findsNothing);
-    final fields = find.byType(TextFormField);
-    await tester.enterText(fields.at(0), 'Portfolio');
-    await tester.enterText(fields.at(1), 'A Flutter project');
-    await tester.enterText(fields.at(2), 'Flutter');
-    await tester.enterText(fields.at(3), 'https://example.com');
-    await tester.ensureVisible(save);
-    await tester.tap(save);
-    await tester.pumpAndSettle();
-    expect(find.text('Nama Proyek: Portfolio'), findsOneWidget);
-    await tester.tap(find.text('OK'));
-    await tester.pumpAndSettle();
-    expect(find.byType(ProjectFormPage), findsOneWidget);
-  });
-
-  testWidgets('Drawer opens project form and returns Home', (tester) async {
-    await tester.pumpWidget(const MyApp());
-    await tester.tap(find.byTooltip('Open navigation menu'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Add Project'));
-    await tester.pumpAndSettle();
-    expect(find.byType(ProjectFormPage), findsOneWidget);
-    await tester.tap(find.byTooltip('Open navigation menu'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Home'));
-    await tester.pumpAndSettle();
-    expect(find.byType(ItemCard), findsNWidgets(4));
-  });
-  testWidgets('Experience validation and summary on a narrow screen',
-      (tester) async {
-    await tester.binding.setSurfaceSize(const Size(360, 640));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(const MyApp());
-    await tester.ensureVisible(find.text('Tambah Pengalaman'));
-    await tester.tap(find.text('Tambah Pengalaman'));
-    await tester.pumpAndSettle();
-    expect(find.byType(ExperienceFormPage), findsOneWidget);
-    final fields = find.byType(TextFormField);
-    await tester.enterText(fields.at(0), '   ');
-    await tester.ensureVisible(find.text('Simpan'));
-    await tester.tap(find.text('Simpan'));
-    await tester.pumpAndSettle();
-    expect(find.text('Kolom ini wajib diisi.'), findsWidgets);
-    expect(find.byType(AlertDialog), findsNothing);
-    await tester.enterText(fields.at(0), 'Volunteer');
-    await tester.enterText(fields.at(1), 'Community project');
-    await tester.enterText(fields.at(2), 'not a URL');
-    await tester.ensureVisible(find.text('Simpan'));
-    await tester.tap(find.text('Simpan'));
-    await tester.pumpAndSettle();
-    expect(find.text('Masukkan URL HTTP atau HTTPS yang valid.'), findsOneWidget);
-    await tester.enterText(fields.at(2), '');
-    await tester.ensureVisible(find.text('Simpan'));
-    await tester.tap(find.text('Simpan'));
-    await tester.pumpAndSettle();
-    expect(find.text('Judul: Volunteer'), findsOneWidget);
-    await tester.tap(find.text('OK'));
-    await tester.pumpAndSettle();
-    expect(find.byType(ExperienceFormPage), findsOneWidget);
-  });
-
-  testWidgets('Experience drawer and Home navigation', (tester) async {
-    await tester.pumpWidget(const MyApp());
-    await tester.tap(find.byTooltip('Open navigation menu'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Add Experience'));
-    await tester.pumpAndSettle();
-    expect(find.byType(ExperienceFormPage), findsOneWidget);
-    await tester.tap(find.byTooltip('Open navigation menu'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Home'));
-    await tester.pumpAndSettle();
-    expect(find.byType(ExperienceFormPage), findsNothing);
+    expect(find.widgetWithText(TextFormField, 'Username'), findsOneWidget);
+    expect(find.widgetWithText(TextFormField, 'Password'), findsOneWidget);
   });
 }

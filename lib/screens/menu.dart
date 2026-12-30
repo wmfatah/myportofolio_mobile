@@ -1,4 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import '../services/auth_state.dart';
+import '../widgets/auth_guard.dart';
+import 'project_list_screen.dart';
 import '../widgets/info_card.dart';
 import '../widgets/left_drawer.dart';
 import '../widgets/project_card.dart';
@@ -8,15 +12,23 @@ import 'experience_form.dart';
 class MyHomePage extends StatelessWidget {
   const MyHomePage({super.key});
 
-  static const items = [
+  static const actions = [
     ItemHomepage('Lihat Proyek', Icons.folder_outlined, Color(0xFF244BAA)),
     ItemHomepage('Tambah Proyek', Icons.add_circle_outline, Color(0xFF006653)),
     ItemHomepage('Tambah Pengalaman', Icons.work_outline, Color(0xFF7952A4)),
-    ItemHomepage('Logout', Icons.logout, Color(0xFFAC362C)),
   ];
 
   @override
   Widget build(BuildContext context) {
+    final loggedIn = context.watch<AuthState>().isLoggedIn;
+    final items = [
+      ...actions,
+      ItemHomepage(
+        loggedIn ? 'Logout' : 'Login',
+        loggedIn ? Icons.logout : Icons.login,
+        const Color(0xFFAC362C),
+      ),
+    ];
     return Scaffold(
       backgroundColor: const Color(0xFFF3F6FC),
       appBar: AppBar(
@@ -79,21 +91,40 @@ class MyHomePage extends StatelessWidget {
                         for (final item in items)
                           ItemCard(
                             item,
-                            onTap: item.name == 'Tambah Proyek'
-                                ? () => Navigator.push<void>(
+                            onTap: () async {
+                              switch (item.name) {
+                                case 'Lihat Proyek':
+                                  await Navigator.push<void>(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (_) => const ProjectFormPage(),
+                                      builder: (_) => const ProjectListScreen(),
                                     ),
-                                  )
-                                : item.name == 'Tambah Pengalaman'
-                                    ? () => Navigator.push<void>(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (_) => const ExperienceFormPage(),
-                                        ),
-                                      )
-                                    : null,
+                                  );
+                                case 'Tambah Proyek':
+                                  final saved = await openProtected(
+                                    context, const ProjectFormPage(),
+                                  );
+                                  if (saved == true && context.mounted) {
+                                    await Navigator.push<void>(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) => const ProjectListScreen(),
+                                      ),
+                                    );
+                                  }
+                                case 'Tambah Pengalaman':
+                                  await Navigator.push<void>(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => const ExperienceFormPage(),
+                                    ),
+                                  );
+                                case 'Login':
+                                  await ensureLoggedIn(context);
+                                case 'Logout':
+                                  await logoutFrom(context);
+                              }
+                            },
                           ),
                       ],
                     );

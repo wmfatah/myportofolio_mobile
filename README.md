@@ -80,3 +80,22 @@ Kelas PBP C dikonfirmasi langsung oleh pemilik akun. AI menulis perubahan, tes, 
 #### AI Disclosure — Tutorial 09 dan Tugas 8
 
 ChatGPT digunakan berdasarkan PDF Tutorial 09 dan Tugas 8 yang diberikan untuk memisahkan screen/widget, menulis navigasi, validasi formulir Project/Experience, dialog, tes widget dan draf refleksi. Prompt pengguna meminta menyelesaikan sisa tutorial/tugas dan memberi link commit. Field Experience dipetakan ke model Django yang sudah ada. AI dapat salah mengasumsikan skema atau perilaku pada layar sempit; karena itu kode diperiksa terhadap model Django dan workflow Flutter, serta masih perlu ditinjau pemilik proyek. Pada tahap ini pengisian form tidak mengubah database.
+
+### Tutorial 10
+
+Integrasi Project dengan DRF: `Project` sesuai serializer backend (ID integer, technology, project_url; backend ini tidak memiliki field kategori atau gambar proyek, sehingga tidak ditambahkan pada POST). GET publik, login token, POST terproteksi, logout, detail, refresh, loading/error/empty, dan penanganan 401 tersedia. Flutter menyimpan token hanya di memori melalui AuthState dan menggunakan MultiProvider.
+
+Backend: https://github.com/wmfatah/myportofolio
+
+Jalankan Django menggunakan instruksi pada README backend (migrasi authtoken wajib), kemudian:
+
+```sh
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs
+dart format lib test
+flutter analyze
+flutter test
+flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000
+```
+
+Emulator Android: URL default http://10.0.2.2:8000. Gunakan HTTPS untuk server production. Untuk APK yang terhubung ke deployment, atur repository variable API_BASE_URL ke URL HTTPS deployment; tanpa variabel, APK memakai alamat emulator lokal. Izin HTTP pada manifest untuk pengembangan lokal; nonaktifkan cleartext traffic untuk rilis production HTTPS saja. Login menggunakan akun Django yang telah ada; hanya pemilik/superuser bisa membuat entri, sesuai permission backend.
