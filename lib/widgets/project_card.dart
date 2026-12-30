@@ -22,6 +22,13 @@ class ItemCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
+          final action = onTap;
+          if (action != null) {
+            // Navigation already provides feedback; do not cover the next form.
+            ScaffoldMessenger.of(context).removeCurrentSnackBar();
+            action();
+            return;
+          }
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
             ..showSnackBar(
@@ -29,7 +36,6 @@ class ItemCard extends StatelessWidget {
                 content: Text('Kamu telah menekan tombol ${item.name}!'),
               ),
             );
-          onTap?.call();
         },
         child: Padding(
           padding: const EdgeInsets.all(8),

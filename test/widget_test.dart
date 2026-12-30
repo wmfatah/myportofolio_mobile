@@ -11,7 +11,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ProjectFormPage), findsOneWidget);
     final save = find.text('Save');
+    await tester.pumpAndSettle();
     await tester.ensureVisible(save);
+    await tester.pumpAndSettle();
     await tester.tap(save);
     await tester.pumpAndSettle();
     expect(find.text('Kolom ini wajib diisi.'), findsWidgets);
@@ -21,7 +23,9 @@ void main() {
     await tester.enterText(fields.at(1), 'A Flutter project');
     await tester.enterText(fields.at(2), 'Flutter');
     await tester.enterText(fields.at(3), 'https://example.com');
+    await tester.pumpAndSettle();
     await tester.ensureVisible(save);
+    await tester.pumpAndSettle();
     await tester.tap(save);
     await tester.pumpAndSettle();
     expect(find.text('Nama Proyek: Portfolio'), findsOneWidget);
