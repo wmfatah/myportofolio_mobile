@@ -26,7 +26,8 @@ Future<void> logoutFrom(BuildContext context) async {
   try {
     await auth.logout();
   } on ApiException {
-    message = 'Sesi lokal dihapus; pencabutan token server belum terkonfirmasi.';
+    message =
+        'Sesi lokal dihapus; pencabutan token server belum terkonfirmasi.';
   }
   if (!context.mounted) return;
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
@@ -37,9 +38,8 @@ Future<void> showWriteError(BuildContext context, ApiException error) async {
   if (error.statusCode == 401) {
     context.read<AuthState>().clearSession();
   }
-  ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(content: Text(error.message)),
-  );
+  ScaffoldMessenger.of(context)
+      .showSnackBar(SnackBar(content: Text(error.message)));
   if (error.statusCode == 401) {
     await ensureLoggedIn(context);
   }

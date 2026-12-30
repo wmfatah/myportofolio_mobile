@@ -37,12 +37,42 @@ void main() {
   });
 
   testWidgets('Opening project form requires login', (tester) async {
-    final api = ApiClient(client: MockClient((_) async => http.Response('', 500)));
+    final api = ApiClient(
+      client: MockClient((_) async => http.Response('', 500)),
+    );
     addTearDown(api.close);
     await tester.pumpWidget(MyApp(apiClient: api));
     await tester.tap(find.text('Tambah Proyek'));
     await tester.pumpAndSettle();
     expect(find.widgetWithText(TextFormField, 'Username'), findsOneWidget);
     expect(find.widgetWithText(TextFormField, 'Password'), findsOneWidget);
+  });
+  testWidgets('Public Experience list and detail', (tester) async {
+    final api = ApiClient(
+      client: MockClient((request) async {
+        expect(request.url.path, '/api/v1/experiences/');
+        expect(request.headers['authorization'], isNull);
+        return http.Response(jsonEncode([
+          {
+            'id': 'uuid',
+            'title': 'Research Assistant',
+            'description': 'Research experience',
+            'category': 'research',
+            'category_display': 'Research',
+            'is_ongoing': true,
+          },
+        ]), 200);
+      }),
+    );
+    addTearDown(api.close);
+    await tester.pumpWidget(MyApp(apiClient: api));
+    await tester.ensureVisible(find.text('Lihat Pengalaman'));
+    await tester.tap(find.text('Lihat Pengalaman'));
+    await tester.pumpAndSettle();
+    expect(find.text('Research Assistant'), findsOneWidget);
+    await tester.tap(find.text('Research Assistant'));
+    await tester.pumpAndSettle();
+    expect(find.text('Research experience'), findsOneWidget);
+    expect(find.text('Sedang Berlangsung'), findsOneWidget);
   });
 }

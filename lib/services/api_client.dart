@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 
 import '../config.dart';
 import '../models/project.dart';
+import '../models/experience.dart';
 
 class ApiException implements Exception {
   const ApiException(this.statusCode, this.message);
@@ -18,8 +19,8 @@ class ApiException implements Exception {
 
 class ApiClient {
   ApiClient({http.Client? client, String baseUrl = apiBaseUrl})
-      : _client = client ?? http.Client(),
-        baseUrl = baseUrl.replaceFirst(RegExp(r'/+$'), '');
+    : _client = client ?? http.Client(),
+      baseUrl = baseUrl.replaceFirst(RegExp(r'/+$'), '');
 
   final http.Client _client;
   final String baseUrl;
@@ -38,14 +39,15 @@ class ApiClient {
       if (token != null) 'Authorization': 'Token $token',
     };
     try {
-      final response = await (post
-              ? _client.post(
-                  _uri(path),
-                  headers: headers,
-                  body: jsonEncode(data ?? <String, dynamic>{}),
-                )
-              : _client.get(_uri(path), headers: headers))
-          .timeout(const Duration(seconds: 20));
+      final response =
+          await (post
+                  ? _client.post(
+                      _uri(path),
+                      headers: headers,
+                      body: jsonEncode(data ?? <String, dynamic>{}),
+                    )
+                  : _client.get(_uri(path), headers: headers))
+              .timeout(const Duration(seconds: 20));
       if (response.statusCode < 200 || response.statusCode >= 300) {
         final message = switch (response.statusCode) {
           400 => 'Permintaan tidak valid. Periksa isian atau kredensial.',
@@ -93,6 +95,29 @@ class ApiClient {
       post: true,
     );
     return Project.fromJson(_decode(response) as Map<String, dynamic>);
+  }
+
+  Future<List<Experience>> getExperiences() async {
+    final decoded = _decode(await _send('experiences'));
+    if (decoded is! List) {
+      throw const ApiException(0, 'Format daftar pengalaman tidak valid.');
+    }
+    return decoded
+        .map((item) => Experience.fromJson(item as Map<String, dynamic>))
+        .toList();
+  }
+
+  Future<Experience> createExperience(
+    Experience experience, {
+    required String token,
+  }) async {
+    final response = await _send(
+      'experiences',
+      data: experience.toJson(),
+      token: token,
+      post: true,
+    );
+    return Experience.fromJson(_decode(response) as Map<String, dynamic>);
   }
 
   Future<String> obtainToken(String username, String password) async {

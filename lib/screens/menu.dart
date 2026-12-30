@@ -8,6 +8,7 @@ import '../widgets/left_drawer.dart';
 import '../widgets/project_card.dart';
 import 'project_form.dart';
 import 'experience_form.dart';
+import 'experience_list_screen.dart';
 
 class MyHomePage extends StatelessWidget {
   const MyHomePage({super.key});
@@ -15,6 +16,7 @@ class MyHomePage extends StatelessWidget {
   static const actions = [
     ItemHomepage('Lihat Proyek', Icons.folder_outlined, Color(0xFF244BAA)),
     ItemHomepage('Tambah Proyek', Icons.add_circle_outline, Color(0xFF006653)),
+    ItemHomepage('Lihat Pengalaman', Icons.work_history_outlined, Color(0xFF785122)),
     ItemHomepage('Tambah Pengalaman', Icons.work_outline, Color(0xFF7952A4)),
   ];
 
@@ -112,13 +114,25 @@ class MyHomePage extends StatelessWidget {
                                       ),
                                     );
                                   }
-                                case 'Tambah Pengalaman':
+                                case 'Lihat Pengalaman':
                                   await Navigator.push<void>(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (_) => const ExperienceFormPage(),
+                                      builder: (_) => const ExperienceListScreen(),
                                     ),
                                   );
+                                case 'Tambah Pengalaman':
+                                  final savedExperience = await openProtected(
+                                    context, const ExperienceFormPage(),
+                                  );
+                                  if (savedExperience == true && context.mounted) {
+                                    await Navigator.push<void>(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) => const ExperienceListScreen(),
+                                      ),
+                                    );
+                                  }
                                 case 'Login':
                                   await ensureLoggedIn(context);
                                 case 'Logout':

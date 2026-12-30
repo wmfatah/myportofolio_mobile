@@ -106,7 +106,7 @@ class _ApiListState<T> extends State<ApiList<T>> {
             child: items.isEmpty
                 ? ListView(
                     physics: const AlwaysScrollableScrollPhysics(),
-                    children: [
+                    children: const [
                       SizedBox(height: 80),
                       Center(child: Text('Belum ada data.')),
                     ],

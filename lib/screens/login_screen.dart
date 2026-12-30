@@ -30,16 +30,15 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() => _busy = true);
     try {
       await context.read<AuthState>().login(
-            _username.text.trim(),
-            _password.text,
-          );
+        _username.text.trim(),
+        _password.text,
+      );
       if (!mounted) return;
       Navigator.pop(context, true);
     } on ApiException catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(error.message)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error.message)));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -64,8 +63,9 @@ class _LoginScreenState extends State<LoginScreen> {
               TextFormField(
                 controller: _password,
                 obscureText: true,
-                validator: (value) =>
-                    value == null || value.isEmpty ? 'Password wajib diisi.' : null,
+                validator: (value) => value == null || value.isEmpty
+                    ? 'Password wajib diisi.'
+                    : null,
                 decoration: const InputDecoration(
                   labelText: 'Password',
                   border: OutlineInputBorder(),

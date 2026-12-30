@@ -1,4 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import '../models/experience.dart';
+import '../services/api_client.dart';
+import '../services/auth_state.dart';
+import '../widgets/auth_guard.dart';
 import '../widgets/form_fields.dart';
 import '../widgets/left_drawer.dart';
 
@@ -25,6 +30,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
   final _thumbnail = TextEditingController();
   String _category = 'full-time';
   DateTime? _endedAt;
+  bool _busy = false;
 
   @override
   void dispose() {
@@ -47,17 +53,42 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
   }
 
   Future<void> _save() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (_busy || !_formKey.currentState!.validate()) return;
     FocusScope.of(context).unfocus();
-    await showSummary(context, 'Ringkasan Pengalaman', {
-      'Judul': _title.text.trim(),
-      'Deskripsi': _description.text.trim(),
-      'Kategori': experienceCategories[_category]!,
-      'URL Thumbnail': _thumbnail.text.trim(),
-      'Tanggal Selesai': _endedAt == null
-          ? 'Sedang berlangsung'
-          : MaterialLocalizations.of(context).formatMediumDate(_endedAt!),
-    });
+    setState(() => _busy = true);
+    try {
+      if (!await ensureLoggedIn(context) || !mounted) return;
+      final created = await context.read<ApiClient>().createExperience(
+        Experience(
+          title: _title.text.trim(),
+          description: _description.text.trim(),
+          category: _category,
+          thumbnail: _thumbnail.text.trim().isEmpty
+              ? null
+              : _thumbnail.text.trim(),
+          endedAt: _endedAt?.toUtc(),
+        ),
+        token: context.read<AuthState>().token!,
+      );
+      if (!mounted) return;
+      await showSummary(context, 'Pengalaman berhasil ditambahkan!', {
+        'Judul': created.title,
+        'Deskripsi': created.description,
+        'Kategori': created.categoryDisplay.isEmpty
+            ? created.category
+            : created.categoryDisplay,
+        'URL Thumbnail': created.thumbnail ?? '-',
+        'Tanggal Selesai': created.endedAt == null
+            ? 'Sedang berlangsung'
+            : MaterialLocalizations.of(context)
+                .formatMediumDate(created.endedAt!.toLocal()),
+      });
+      if (mounted) Navigator.pop(context, true);
+    } on ApiException catch (error) {
+      if (mounted) await showWriteError(context, error);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   @override
@@ -119,7 +150,10 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                   child: const Text('Hapus tanggal (sedang berlangsung)'),
                 ),
               const SizedBox(height: 16),
-              FilledButton(onPressed: _save, child: const Text('Simpan')),
+              FilledButton(
+                onPressed: _busy ? null : _save,
+                child: Text(_busy ? 'Menyimpan...' : 'Simpan'),
+              ),
             ],
           ),
         ),

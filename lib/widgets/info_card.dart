@@ -20,10 +20,7 @@ class InfoCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                title,
-                style: const TextStyle(color: Color(0xFF496080)),
-              ),
+              Text(title, style: const TextStyle(color: Color(0xFF496080))),
               const SizedBox(height: 6),
               Text(
                 content,
@@ -39,4 +36,3 @@ class InfoCard extends StatelessWidget {
     );
   }
 }
-

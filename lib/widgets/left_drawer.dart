@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../screens/experience_form.dart';
+import '../screens/experience_list_screen.dart';
 import '../screens/menu.dart';
 import '../screens/project_form.dart';
 import '../screens/project_list_screen.dart';
@@ -22,23 +23,25 @@ class LeftDrawer extends StatelessWidget {
         children: [
           const DrawerHeader(
             decoration: BoxDecoration(color: Color(0xFF142849)),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'MyPortfolio',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 27,
-                    fontWeight: FontWeight.bold,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'MyPortfolio',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 27,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
-                SizedBox(height: 12),
-                Text(
-                  'Projects & experiences',
-                  style: TextStyle(color: Colors.white),
-                ),
-              ],
+                  SizedBox(height: 8),
+                  Text(
+                    'Projects & experiences',
+                    style: TextStyle(color: Colors.white),
+                  ),
+                ],
+              ),
             ),
           ),
           ListTile(
@@ -68,7 +71,8 @@ class LeftDrawer extends StatelessWidget {
             onTap: () async {
               navigator.pop();
               final saved = await openProtected(
-                rootContext, const ProjectFormPage(),
+                rootContext,
+                const ProjectFormPage(),
               );
               if (saved == true && navigator.mounted) {
                 navigator.push<void>(
@@ -78,13 +82,28 @@ class LeftDrawer extends StatelessWidget {
             },
           ),
           ListTile(
-            leading: const Icon(Icons.work_outline),
-            title: const Text('Add Experience'),
+            leading: const Icon(Icons.work_history_outlined),
+            title: const Text('Experiences'),
             onTap: () {
               navigator.pop();
               navigator.push<void>(
-                MaterialPageRoute(builder: (_) => const ExperienceFormPage()),
+                MaterialPageRoute(builder: (_) => const ExperienceListScreen()),
               );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.work_outline),
+            title: const Text('Add Experience'),
+            onTap: () async {
+              navigator.pop();
+              final saved = await openProtected(
+                rootContext, const ExperienceFormPage(),
+              );
+              if (saved == true && navigator.mounted) {
+                navigator.push<void>(
+                  MaterialPageRoute(builder: (_) => const ExperienceListScreen()),
+                );
+              }
             },
           ),
           ListTile(

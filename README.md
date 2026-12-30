@@ -1,5 +1,7 @@
 # MyPortfolio Mobile
 
+[![CI](https://github.com/wmfatah/myportofolio_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/wmfatah/myportofolio_mobile/actions/workflows/main.yaml)
+
 Aplikasi portofolio Muhammad Fatahillah Widodo untuk kelas PBP C. Tutorial 08 menghasilkan menu Flutter dengan profil contoh. Tugas 7 mengganti identitas, membedakan warna aksi, dan menyesuaikan tata letak dengan lebar layar.
 
 ## Menjalankan aplikasi
@@ -99,3 +101,23 @@ flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000
 ```
 
 Emulator Android: URL default http://10.0.2.2:8000. Gunakan HTTPS untuk server production. Untuk APK yang terhubung ke deployment, atur repository variable API_BASE_URL ke URL HTTPS deployment; tanpa variabel, APK memakai alamat emulator lokal. Izin HTTP pada manifest untuk pengembangan lokal; nonaktifkan cleartext traffic untuk rilis production HTTPS saja. Login menggunakan akun Django yang telah ada; hanya pemilik/superuser bisa membuat entri, sesuai permission backend.
+
+
+### Assignment 9
+
+1. **Model JSON.** @JsonSerializable dengan FieldRename.snake memetakan endedAt menjadi ended_at, starCount menjadi star_count, dan categoryDisplay menjadi category_display secara otomatis. @JsonKey(includeToJson: false) mencegah ID UUID dan field hasil perhitungan seperti is_ongoing dikirim saat POST. Project menggunakan ID integer sesuai backend; Experience menggunakan UUID. Nullable thumbnail/ended_at dapat dikirim sebagai null, sedangkan field hasil perhitungan memiliki default. Ini mencegah typo key dan ID buatan klien.
+2. **FutureBuilder dan exception.** ApiList menginisialisasi Future di initState agar setiap rebuild (misalnya karena perubahan tema) tidak memicu HTTP ulang. Refresh/Retry membuat Future baru. ApiException membawa status dan pesan yang ramah, sehingga 401 dapat membuang sesi dan memicu login ulang, 403 menunjukkan kekurangan izin, serta kegagalan jaringan/HTTP dapat dibedakan dari daftar kosong yang sah.
+3. **Session vs token.** Web menggunakan cookie session dan CSRF untuk operasi tulis. Flutter mengirim Authorization: Token <key>, tanpa bergantung pada cookie browser, melalui AuthState yang tersimpan di memori. Django mempertahankan SessionAuthentication bagi web; TokenAuthentication ditempatkan pertama agar kredensial yang tidak ada/tidak valid menghasilkan 401. Token dicabut pada endpoint logout; permission pemilik/Editor/pengguna biasa tetap berlaku.
+4. **CI/CD.** Job build menggunakan VeryGoodOpenSource/very_good_workflows untuk setup build_runner, pemeriksaan format, static analysis, test dan coverage (minimum 0). build_apk bergantung pada build, melakukan pub get dan code generation, lalu menyusun release APK dan mengunggah app-release-apk. File *.g.dart tidak dilacak karena generated code dapat berubah saat model berubah; CI membuatnya dari anotasi sumber yang sama.
+
+#### Setup dan verifikasi integrasi
+
+Model Experience mengikuti API Assignment 6 pada /api/v1/experiences/. Daftar dan detail dapat dibuka tanpa login. Form Tambah Pengalaman mempertahankan validasi Tugas 8, memerlukan login, dan POST token ke endpoint. Setelah penyimpanan berhasil, dialog menampilkan hasil dari server dan kembali ke daftar baru/menyegarkan daftar. Jika 401, sesi lokal dibuang, layar login dibuka, dan pengguna dapat menekan Simpan lagi tanpa kehilangan input. Jika 403, login tidak diulang karena peran tidak berhak.
+
+Repo Django: https://github.com/wmfatah/myportofolio
+URL deployment yang tercantum di settings Django: https://muhammad-fatahillah51-myportofolio.pws.cs.ui.ac.id
+Endpoint production perlu dideploy dan dimigrasikan terlebih dahulu; URL tersebut belum diverifikasi sebagai deployment versi baru. Untuk pengujian lokal: migrasi Django, mulai server, jalankan command Flutter pada bagian Tutorial 10. Uji GET publik, login, POST sebagai owner, refresh, logout, serta 401 setelah token dicabut melalui admin Django. Workflow menyediakan pengujian MockClient dan backend terpisah; pengujian perangkat fisik atau deployment nyata masih perlu dilakukan.
+
+#### AI Disclosure — Tutorial 10 dan Assignment 9
+
+ChatGPT digunakan untuk menelaah PDF instruksi dan repository Django/Flutter, mencocokkan serializer asli, mengimplementasikan model JSON dan ApiClient, state autentikasi, navigation guard, layar publik, form POST, pengujian otomatis dan workflow CI/CD, dan menuliskan draf refleksi. Prompt utama: menyelesaikan Tutorial 9–10 dan Tugas 8–9, menguji, dan memberi tautan commit. Keputusan berdasarkan kode asli: field Project technology (bukan tech_stack), ID Project integer (bukan UUID), dan field Experience sesuai DRF. AI tidak memiliki akses kredensial PWS atau perangkat pemilik; perlu review pengguna dan verifikasi deployment. Token tidak disimpan sebagai rahasia dalam repository.
