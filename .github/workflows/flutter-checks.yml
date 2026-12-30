@@ -2,7 +2,7 @@ name: Flutter checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, tutorial-09]
     paths:
       - 'lib/**'
       - 'test/**'
